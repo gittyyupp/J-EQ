@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J EQ</title><link rel="stylesheet" href="popup.css"></head><body>
+<header><div class="brand"><img src="icon.svg" width="36" height="36" alt=""><div><h1>J<span> EQ</span></h1><small>FIREFOX / GRAPHIC EQUALIZER</small></div></div><button id="enable" class="power" aria-pressed="false">OFF</button></header>
+<div id="status" role="status">Connecting to tab…</div>
+<div class="plot"><svg viewBox="0 0 400 96" role="img" aria-label="Estimated equalizer frequency response"><path d="M0 16H400 M0 48H400 M0 80H400" class="gridline"/><path id="curve" d="M0 48H400"/></svg><div class="plotcaption"><span>20 Hz</span><span id="headroom">HEADROOM 0 dB</span><span>20 kHz</span></div></div>
+<div id="bands" aria-label="Equalizer bands"></div>
+<div class="control"><label for="preset">Preset</label><select id="preset"></select><button id="reset">Flat</button></div>
+<div class="control"><label for="volume">Master</label><input type="range" id="volume" min="0" max="150" step="1" value="100"><output id="voltext" for="volume">100%</output></div>
+<div class="switches"><label><input id="bypass" type="checkbox"> Bypass</label><label><input id="auto" type="checkbox" checked> Auto headroom</label></div>
+<footer><button id="save">Save as default</button><button id="reload" title="Reload page to restore its original audio path">Restore original audio</button></footer><div class="footnote">Local processing · per-tab controls · v1.0</div>
+<script src="common.js"></script><script src="popup.js"></script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J EQ</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div><span class="eyebrow">LOCAL AUDIO / CHROME</span><h1>J EQ<span>✳</span></h1></div><span id="lamp" class="lamp"></span></header>
+<p id="status" role="status" aria-live="polite">Opening controls…</p>
+<button id="power" class="primary" disabled title="Route this tab’s audio through the equalizer. Audio continues when this panel closes.">Enable on this tab</button>
+<section class="toolbar"><label>Sound profile <select id="preset" title="Choose a starting curve, then fine-tune any frequency band."></select></label><button id="reset" title="Reset EQ, volume, preamp and bypass to defaults.">Reset</button></section>
+<section id="bands" class="bands" aria-label="Ten-band equalizer"></section>
+<div class="scale"><span>LOW / BASS</span><span>MID / VOICE</span><span>HIGH / AIR</span></div>
+<section class="control"><label for="volume">Volume <output id="volumeValue"></output></label><input id="volume" type="range" min="0" max="150" step="1" title="Playback volume. Above 100% can distort loud recordings."></section>
+<section class="control"><label for="preamp">Preamp <output id="preampValue"></output></label><input id="preamp" type="range" min="-24" max="6" step="1" title="Trim the signal before output. Lower it if boosted bands sound distorted."></section>
+<footer><label title="Lower overall gain by the largest EQ boost to provide extra headroom. Overlapping bands may still need additional preamp reduction."><input id="auto" type="checkbox"> Auto headroom</label><label title="Flatten all EQ bands while keeping volume and preamp settings."><input id="bypass" type="checkbox"> Bypass EQ</label></footer>
+<p class="note">Your sound stays on your machine. No accounts. No tracking.</p>
+<script src="dsp.js"></script><script src="popup.js"></script>
+</body></html>

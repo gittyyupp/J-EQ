@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "J EQ — Tab Equalizer",
+  "version": "1.0.0",
+  "author": "J. Y.",
+  "minimum_chrome_version": "116",
+  "description": "A local 10-band equalizer with presets, volume and bypass for browser audio.",
+  "permissions": ["activeTab", "tabCapture", "offscreen", "storage"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_popup": "popup.html", "default_title": "J EQ"}
+}

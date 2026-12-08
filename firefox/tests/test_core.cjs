@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'../extension');const js=f=>fs.readFileSync(path.join(root,f),'utf8');
+(async()=>{
+ let listeners={},removed,updated;const local={};const sent=[];
+ const ctx=vm.createContext({console,browser:{storage:{local:{get:async()=>local,set:async x=>Object.assign(local,x)}},runtime:{id:'test',onMessage:{addListener:f=>listeners.message=f}},tabs:{sendMessage:async(id,msg)=>sent.push([id,msg]),onRemoved:{addListener:f=>removed=f},onUpdated:{addListener:f=>updated=f}},browserAction:{setBadgeText:async()=>{},setBadgeBackgroundColor:async()=>{}}}});
+ vm.runInContext(js('common.js'),ctx);const J=ctx.JEQ;assert.equal(J.frequencies.length,10);assert.equal(J.clean(null).volume,100);assert.equal(J.clean({volume:400,gains:[99,-99,NaN]}).gains.join(','),'12,-12,0,0,0,0,0,0,0,0');assert.equal(J.curve(Array(10).fill(0),1000),0);let g=Array(10).fill(0);g[5]=12;assert.ok(Math.abs(J.curve(g,1000)-12)<1e-9);assert.ok(J.headroom(g)<=-11.9);assert.ok(Math.abs(J.dbGain(-6)-0.501187)<1e-6);
+ vm.runInContext(js('background.js'),ctx);const m=(type,tabId,extra={})=>listeners.message({type,tabId,...extra},{id:'test'});const hello=(id,frameId=0)=>listeners.message({type:'JEQ_HELLO'},{tab:{id},frameId});
+ assert.equal((await hello(1)).enabled,false);await m('JEQ_SET',1,{state:{enabled:true,volume:42,gains:g}});assert.equal((await hello(1)).volume,42);assert.equal((await hello(2)).volume,100);assert.equal(sent.length,1);
+ await listeners.message({type:'JEQ_STATUS',status:{attached:2}},{tab:{id:1},frameId:0});assert.equal((await m('JEQ_GET',1)).frames[0].attached,2);updated(1,{status:'loading'});assert.equal((await m('JEQ_GET',1)).frames.length,0);
+ await m('JEQ_SAVE',1,{state:{enabled:true,volume:77,gains:g}});assert.equal((await hello(3)).volume,77);assert.equal((await hello(3)).enabled,false);assert.equal(local.defaults.volume,77);removed(1);assert.equal((await hello(1)).volume,77);assert.equal((await hello(1)).enabled,false);console.log('PASS: settings validation, DSP response, headroom, per-tab isolation, messaging, saved defaults, navigation and tab cleanup');
+})().catch(e=>{console.error(e);process.exitCode=1});
